@@ -108,13 +108,13 @@ func (client *MQTTClient) InitialSubscribe() error {
 		return errors.New("No topics configured")
 	}
 
-	client.Logger.Debug("Try to initially subscribe to topics: %v", client.TopicConfig)
+	client.Logger.Debug("Try to initially subscribe to topics", "topics", client.TopicConfig)
 	token := client.Client.SubscribeMultiple(client.TopicConfig, client.SubscriptionHandler.OnMessageReceived)
 	if token.WaitTimeout(30*time.Second) && token.Error() != nil {
 		client.Logger.Error("Could not initial subscribe: " + token.Error().Error())
 		return token.Error()
 	}
-	client.Logger.Debug("Subscribed to topics: %v", client.TopicConfig)
+	client.Logger.Debug("Subscribed to topics", "topics", client.TopicConfig)
 	return nil
 }
 
