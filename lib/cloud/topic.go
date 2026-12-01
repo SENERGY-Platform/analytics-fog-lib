@@ -1,4 +1,4 @@
-package cloud 
+package cloud
 
 const CloudAnalyticsMQTTTopicPrefix = "fog/analytics/"
 const CloudAnalyticsKafkaTopicPrefix = "analytics-"

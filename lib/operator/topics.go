@@ -1,12 +1,11 @@
 package operator
 
 import (
-	"github.com/SENERGY-Platform/analytics-fog-lib/lib/fog"
 	"fmt"
+	"github.com/SENERGY-Platform/analytics-fog-lib/lib/fog"
 	"strings"
-	
-	"github.com/SENERGY-Platform/analytics-fog-lib/lib/cloud"
 
+	"github.com/SENERGY-Platform/analytics-fog-lib/lib/cloud"
 )
 
 // FOG
@@ -20,10 +19,10 @@ const StopOperatorFogTopic = OperatorsTopicPrefix + "control/stop"
 const StartOperatorResponseFogTopic = OperatorsTopicPrefix + "control/start/response"
 const StopOperatorResponseFogTopic = OperatorsTopicPrefix + "control/stop/response"
 
-// Used by fog master to get sync 
+// Used by fog master to get sync
 const OperatorControlSyncResponseFogTopic = OperatorsTopicPrefix + "control/sync/response"
 
-// CLOUD 
+// CLOUD
 func GetStartOperatorCloudTopic(id string) string {
 	return cloud.CloudAnalyticsMQTTTopicPrefix + id + "/operator/control/start"
 }
@@ -47,8 +46,8 @@ func GetOperatorControlSyncTriggerSubTopic() string {
 func GetUserIDFromOperatorControlSyncTopic(topic string) string {
 	parts := strings.Split(topic, "/")
 	return parts[2]
-} 
-	
+}
+
 func GenerateFogOperatorTopic(name, operatorID, pipelineID string) string {
 	return fmt.Sprintf("%s%s/%s/%s", fog.FogAnalyticsTopicPrefix, name, operatorID, pipelineID)
 }

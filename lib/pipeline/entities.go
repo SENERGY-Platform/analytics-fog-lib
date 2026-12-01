@@ -1,4 +1,4 @@
-package pipeline 
+package pipeline
 
 import (
 	"github.com/google/uuid"
@@ -19,28 +19,28 @@ type Pipeline struct {
 }
 
 type UpstreamConfig struct {
-	Enabled bool 
+	Enabled bool
 }
 
 type DownstreamConfig struct {
-	Enabled bool
-	InstanceID string 
+	Enabled    bool
+	InstanceID string
 }
 
 type Operator struct {
-	Id              string            `json:"id,omitempty"`
-	Name            string            `json:"name,omitempty"`
-	ApplicationId   uuid.UUID         `json:"applicationId,omitempty"`
-	ImageId         string            `json:"imageId,omitempty"`
-	DeploymentType  string            `json:"deploymentType,omitempty"`
-	OperatorId      string            `json:"operatorId,omitempty"`
-	Config          map[string]string `json:"config,omitempty"`
-	OutputTopic     string            `json:"outputTopic,omitempty"`
-	PersistData     bool              `json:"persistData,omitempty"`
-	InputTopics     []InputTopic
-	InputSelections []InputSelection `json:"inputSelections,omitempty"`
-	Cost            uint             `json:"cost"`
-	UpstreamConfig UpstreamConfig `json:"upstream,omitempty"`
+	Id               string            `json:"id,omitempty"`
+	Name             string            `json:"name,omitempty"`
+	ApplicationId    uuid.UUID         `json:"applicationId,omitempty"`
+	ImageId          string            `json:"imageId,omitempty"`
+	DeploymentType   string            `json:"deploymentType,omitempty"`
+	OperatorId       string            `json:"operatorId,omitempty"`
+	Config           map[string]string `json:"config,omitempty"`
+	OutputTopic      string            `json:"outputTopic,omitempty"`
+	PersistData      bool              `json:"persistData,omitempty"`
+	InputTopics      []InputTopic
+	InputSelections  []InputSelection `json:"inputSelections,omitempty"`
+	Cost             uint             `json:"cost"`
+	UpstreamConfig   UpstreamConfig   `json:"upstream,omitempty"`
 	DownstreamConfig DownstreamConfig `json:"downstream,omitempty"`
 }
 

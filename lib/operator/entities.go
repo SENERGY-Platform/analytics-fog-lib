@@ -6,7 +6,7 @@ type StartOperatorControlCommand struct {
 	ImageId        string            `json:"imageId"`
 	OperatorConfig map[string]string `json:"operatorConfig"`
 	InputTopics    []InputTopic      `json:"inputTopics"`
-	OutputTopic string `json:"outputTopic"`
+	OutputTopic    string            `json:"outputTopic"`
 	OperatorIDs
 }
 
@@ -30,18 +30,18 @@ type StopOperatorAgentResponse struct {
 
 type OperatorAgentResponse struct {
 	OperatorIDs
-	Error string              `json:"error"`
-	DeploymentState string `json:"state"`
-	AgentId           string `json:"agent_id"`
-	Time time.Time `json:"time"`
+	Error           string    `json:"error"`
+	DeploymentState string    `json:"state"`
+	AgentId         string    `json:"agent_id"`
+	Time            time.Time `json:"time"`
 }
 
 type Operator struct {
 	StartOperatorControlCommand
-	DeploymentState string                `json:"state"`
-	DeploymentError string `json:"deployment_error"`
-	AgentId string                `json:"agent_id"`
-	ContainerId string `json:"container_id"`
+	DeploymentState     string    `json:"state"`
+	DeploymentError     string    `json:"deployment_error"`
+	AgentId             string    `json:"agent_id"`
+	ContainerId         string    `json:"container_id"`
 	TimeOfLastHeartbeat time.Time `json:"time_last_heartbeat"`
 }
 

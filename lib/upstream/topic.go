@@ -1,22 +1,21 @@
 package upstream
 
 import (
-	"github.com/SENERGY-Platform/analytics-fog-lib/lib/cloud"	
+	"github.com/SENERGY-Platform/analytics-fog-lib/lib/cloud"
 	"strings"
-
 )
 
 // Used by the connector/upstream proxy to forward operator output to platform
-const UpstreamTopic = "upstream" 
+const UpstreamTopic = "upstream"
 
 // CLOUD
 func GetUpstreamEnableCloudTopic(id string) string {
 	return cloud.CloudAnalyticsMQTTTopicPrefix + id + "/" + UpstreamTopic + "/enable"
-} 
+}
 
 func GetUpstreamDisableCloudTopic(id string) string {
 	return cloud.CloudAnalyticsMQTTTopicPrefix + id + "/" + UpstreamTopic + "/disable"
-} 
+}
 
 // Used by fog connector to publish upstream messages
 // Operator Name is appended to enable easy mapping to kafka at cloud side
@@ -42,4 +41,4 @@ func GetUpstreamControlSyncTriggerSubTopic() string {
 func GetUserIDFromUpstreamControlSyncTopic(topic string) string {
 	parts := strings.Split(topic, "/")
 	return parts[2]
-} 
+}

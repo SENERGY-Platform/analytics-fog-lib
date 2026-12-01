@@ -8,17 +8,17 @@ import (
 
 type AgentInfoMessage struct {
 	control.ControlMessage
-	Conf Configuration `json:"agent"`
+	Conf                  Configuration `json:"agent"`
 	CurrentOperatorStates []OperatorState
 }
 
 type OperatorState struct {
-	PipelineID string 
-	OperatorID string 
-	State string 
-	ErrMsg string
+	PipelineID  string
+	OperatorID  string
+	State       string
+	ErrMsg      string
 	ContainerID string
-	Time time.Time `json:"time"`
+	Time        time.Time `json:"time"`
 }
 
 type Configuration struct {
